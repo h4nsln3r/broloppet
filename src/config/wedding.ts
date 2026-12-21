@@ -47,7 +47,7 @@ export const WEDDING = {
     embedSrc:
       "https://www.google.com/maps?q=Hossmo%20G%C3%A5rd%2C%20Kalmar&output=embed",
   },
-  /** Delat Google Foto-album där gäster kan se och ladda upp bilder. */
+  /** Shared Google Photos album where guests can view and upload photos. */
   photosAlbumUrl:
     "https://photos.google.com/share/AF1QipOYg4d5s9ExzZ7IoBhAvUCCqKmh66O3KJycwFeUPG-oP9DbclRsQEkHv9eIilvWTg?key=QVVOX1UtSTI0dklkSmI2dzFLalltR29QREZFLVN3",
 } as const;

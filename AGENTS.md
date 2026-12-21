@@ -35,7 +35,7 @@ Det finns **inga tester** (ingen Vitest/Jest/Playwright). Verifiera ändringar m
 - `/` → `pages/Wedding/WeddingPage.tsx` — sektioner: Hero, Welcome, Info (`#info`), Toast, RSVP (`#rsvp`)
 - `/foto` → `pages/Foto/FotoPage.tsx` — uppladdning + galleri + helskärmsbildspel (kräver Supabase)
 - `/qrcode` → `pages/QrCode/QRCodePage.tsx` — QR-kod som pekar på `/foto`
-- `/bilder` → `pages/Bilder/BilderPage.tsx` — länk + QR till det delade Google Foto-albumet
+- `/bilder` → `pages/Photos/PhotosPage.tsx` — länk + QR till det delade Google Foto-albumet
 
 ## Konventioner
 

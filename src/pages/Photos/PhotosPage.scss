@@ -1,6 +1,6 @@
 @use "../../styles/variables" as *;
 
-.bilder-page {
+.photos-page {
   position: relative;
   isolation: isolate;
   min-height: 100dvh;
@@ -11,7 +11,7 @@
   overflow: hidden;
 }
 
-.bilder-page__bg {
+.photos-page__bg {
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -22,7 +22,7 @@
   filter: saturate(0.92);
 }
 
-.bilder-page__veil {
+.photos-page__veil {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -40,7 +40,7 @@
     );
 }
 
-.bilder-page__card {
+.photos-page__card {
   width: 100%;
   max-width: 440px;
   padding: 36px 28px 32px;
@@ -55,7 +55,7 @@
   }
 }
 
-.bilder-page__eyebrow {
+.photos-page__eyebrow {
   margin: 0 0 6px;
   font-family: $font-romantic;
   font-size: 1.85rem;
@@ -63,7 +63,7 @@
   color: rgb(129, 4, 4);
 }
 
-.bilder-page__title {
+.photos-page__title {
   margin: 0;
   font-family: $font-heading;
   font-size: clamp(1.7rem, 5vw, 2.15rem);
@@ -72,14 +72,14 @@
   color: var(--text);
 }
 
-.bilder-page__heart {
+.photos-page__heart {
   display: block;
   width: 32px;
   height: 32px;
   margin: 14px auto 10px;
 }
 
-.bilder-page__date {
+.photos-page__date {
   margin: 0 0 18px;
   font-family: $font-heading;
   font-size: 0.92rem;
@@ -88,14 +88,14 @@
   color: var(--muted);
 }
 
-.bilder-page__intro {
+.photos-page__intro {
   margin: 0 0 24px;
   font-size: 1rem;
   line-height: 1.65;
   color: var(--muted);
 }
 
-.bilder-page__cta {
+.photos-page__cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -122,38 +122,7 @@
   }
 }
 
-.bilder-page__steps {
-  display: grid;
-  gap: 12px;
-  margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
-  text-align: left;
-
-  li {
-    display: grid;
-    gap: 2px;
-    padding: 12px 14px 12px 16px;
-    background: rgba(255, 255, 255, 0.55);
-    border-left: 2px solid rgba(107, 83, 68, 0.35);
-  }
-
-  strong {
-    font-family: $font-heading;
-    font-size: 1.05rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--text);
-  }
-
-  span {
-    font-size: 0.9rem;
-    line-height: 1.5;
-    color: var(--muted);
-  }
-}
-
-.bilder-page__qr {
+.photos-page__qr {
   display: grid;
   justify-items: center;
   gap: 10px;
@@ -174,7 +143,7 @@
   }
 }
 
-.bilder-page__home {
+.photos-page__home {
   display: inline-block;
   margin-top: 22px;
   font-size: 0.9rem;
@@ -205,7 +174,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bilder-page__cta:hover {
+  .photos-page__cta:hover {
     transform: none;
   }
 }

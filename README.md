@@ -44,7 +44,7 @@ Routing sköts av React Router i `src/App.tsx`. Dessa routes finns:
 | `/` | **Bröllopssidan** | `src/pages/Wedding/WeddingPage.tsx` | Inbjudan med all information, countdown, toastmasters och OSA. |
 | `/foto` | **Fotosidan** | `src/pages/Foto/FotoPage.tsx` | Gäster laddar upp bilder, bläddrar i galleri och kör bildspel i helskärm. |
 | `/qrcode` | **QR-kod** | `src/pages/QrCode/QRCodePage.tsx` | Visar en QR-kod som pekar på `/foto` — bra att skriva ut och ställa på borden. |
-| `/bilder` | **Album** | `src/pages/Bilder/BilderPage.tsx` | Gästsida med länk och QR till det delade Google Foto-albumet. |
+| `/bilder` | **Album** | `src/pages/Photos/PhotosPage.tsx` | Gästsida med länk och QR till det delade Google Foto-albumet. |
 
 ### Sektioner på huvudsidan (`/`)
 
@@ -106,7 +106,7 @@ brollopet/
         │   └── sections/      # Welcome, Info, Toast, RSVP
         ├── Foto/FotoPage.tsx
         ├── QrCode/QRCodePage.tsx
-        └── Bilder/BilderPage.tsx
+        └── Photos/PhotosPage.tsx
 ```
 
 **Mönster:** Återanvändbara byggstenar ligger i `src/components/`. Sidspecifika sektioner ligger i `src/pages/Wedding/sections/`. Varje komponent har oftast en egen `.scss`-fil bredvid sig. **Allt textinnehåll är centraliserat i `src/config/wedding.ts`.**
