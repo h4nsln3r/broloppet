@@ -18,6 +18,9 @@ const FotoAdminPage = lazy(() =>
 const QRCodePage = lazy(() =>
   import("./pages/QrCode/QRCodePage").then((m) => ({ default: m.QRCodePage }))
 );
+const BilderPage = lazy(() =>
+  import("./pages/Bilder/BilderPage").then((m) => ({ default: m.BilderPage }))
+);
 
 export default function App() {
   return (
@@ -28,6 +31,7 @@ export default function App() {
           <Route path="/foto" element={<FotoPage />} />
           <Route path="/foto/admin" element={<FotoAdminPage />} />
           <Route path="/qrcode" element={<QRCodePage />} />
+          <Route path="/bilder" element={<BilderPage />} />
         </Routes>
       </Suspense>
     </ParallaxProvider>

@@ -8,4 +8,27 @@
   border-top: 1px solid rgba(0, 0, 0, 0.06);
   margin-top: 24px;
   color: var(--muted);
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 10px;
+  }
+}
+
+.footer__link {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition:
+    color var(--transition-fast),
+    text-underline-offset var(--transition-fast);
+
+  &:hover {
+    color: var(--accent);
+    text-underline-offset: 0.3em;
+  }
 }

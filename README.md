@@ -37,13 +37,14 @@ Dev-servern startar med hot reload (Vite). Öppna adressen som skrivs ut i termi
 
 ## Sidor & routes
 
-Routing sköts av React Router i `src/App.tsx`. Tre routes finns:
+Routing sköts av React Router i `src/App.tsx`. Dessa routes finns:
 
 | URL | Sida | Fil | Beskrivning |
 |-----|------|-----|-------------|
 | `/` | **Bröllopssidan** | `src/pages/Wedding/WeddingPage.tsx` | Inbjudan med all information, countdown, toastmasters och OSA. |
 | `/foto` | **Fotosidan** | `src/pages/Foto/FotoPage.tsx` | Gäster laddar upp bilder, bläddrar i galleri och kör bildspel i helskärm. |
 | `/qrcode` | **QR-kod** | `src/pages/QrCode/QRCodePage.tsx` | Visar en QR-kod som pekar på `/foto` — bra att skriva ut och ställa på borden. |
+| `/bilder` | **Album** | `src/pages/Bilder/BilderPage.tsx` | Gästsida med länk och QR till det delade Google Foto-albumet. |
 
 ### Sektioner på huvudsidan (`/`)
 
@@ -57,7 +58,7 @@ Huvudsidan scrollas och har ankarlänkar (inte egna routes):
 | — | **Toastmasters** | Kontaktuppgifter till toastmasters och info om att anmäla tal. |
 | `#rsvp` | **OSA** | Parallax-banner + OSA-formulär. |
 
-> Fotosidan och QR-sidan är verktygssidor för själva eventet och länkas inte från huvudsidan.
+> Fotosidan och QR-sidan är verktygssidor för själva eventet och länkas inte från huvudsidan. Albumet på `/bilder` länkas från sidfoten.
 
 ---
 
@@ -104,7 +105,8 @@ brollopet/
         │   ├── WeddingPage.tsx
         │   └── sections/      # Welcome, Info, Toast, RSVP
         ├── Foto/FotoPage.tsx
-        └── QrCode/QRCodePage.tsx
+        ├── QrCode/QRCodePage.tsx
+        └── Bilder/BilderPage.tsx
 ```
 
 **Mönster:** Återanvändbara byggstenar ligger i `src/components/`. Sidspecifika sektioner ligger i `src/pages/Wedding/sections/`. Varje komponent har oftast en egen `.scss`-fil bredvid sig. **Allt textinnehåll är centraliserat i `src/config/wedding.ts`.**
@@ -117,7 +119,7 @@ Det mesta ändras på ett enda ställe:
 
 | Vad du vill ändra | Var |
 |-------------------|-----|
-| Namn, datum, tider, platser, klädkod, OSA-datum, presenttext, toastmasters, transport, kartlänkar | `src/config/wedding.ts` |
+| Namn, datum, tider, platser, klädkod, OSA-datum, presenttext, toastmasters, transport, kartlänkar, fotoalbum | `src/config/wedding.ts` |
 | Hero-bilder | Lägg JPG i `src/assets/background-images/` och registrera i `src/components/Hero/heroImages.ts` |
 | Toastmaster-foton | Lägg bild i `src/assets/toast/` och ange filnamnet i `wedding.ts` |
 | OSA-formulärets fält | `src/components/Form/RsvpForm.tsx` (Google Form-URL + fält-ID:n) |
@@ -157,7 +159,7 @@ Det finns **ingen egen backend** och ingen global state-hantering — komponente
 
 - **Reduced motion:** respekterar `prefers-reduced-motion` – studsande hjärtan och parallax stängs av, och scroll sker utan animation för användare som valt det i sitt OS.
 - **Fokus:** tydliga `:focus-visible`-ringar för tangentbordsnavigering.
-- **Code-splitting:** `/foto` och `/qrcode` laddas först vid behov (lazy), så huvudsidan slipper dra in Supabase- och QR-bibliotek. Vendor-kod delas i separata chunkar (`react-vendor`, `motion`).
+- **Code-splitting:** `/foto`, `/qrcode` och `/bilder` laddas först vid behov (lazy), så huvudsidan slipper dra in Supabase- och QR-bibliotek. Vendor-kod delas i separata chunkar (`react-vendor`, `motion`).
 - **Bilder:** hero förladdar bara bilderna för aktuell enhet (mobil/desktop). Tunga foton är komprimerade.
 - **Delning (SEO/OG):** meta-, Open Graph- och Twitter-taggar finns i `index.html`. Delningsbilden ligger i `public/og-image.jpg` (1200×630). Byt gärna `og:image`/`twitter:image` till en **absolut** URL i produktion för bäst resultat i alla delningsverktyg.
 

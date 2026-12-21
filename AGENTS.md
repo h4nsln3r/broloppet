@@ -21,7 +21,7 @@ Det finns **inga tester** (ingen Vitest/Jest/Playwright). Verifiera ändringar m
 
 | Uppgift | Fil |
 |---------|-----|
-| **Ändra text/innehåll** (datum, platser, toastmasters, klädkod, transport, kartor) | `src/config/wedding.ts` — enda källan för innehåll |
+| **Ändra text/innehåll** (datum, platser, toastmasters, klädkod, transport, kartor, fotoalbum) | `src/config/wedding.ts` — enda källan för innehåll |
 | Routes | `src/App.tsx` |
 | Entry | `src/main.tsx` (StrictMode + BrowserRouter), `index.html` |
 | Hero-bilder | lägg JPG i `src/assets/background-images/` + registrera i `src/components/Hero/heroImages.ts` |
@@ -35,6 +35,7 @@ Det finns **inga tester** (ingen Vitest/Jest/Playwright). Verifiera ändringar m
 - `/` → `pages/Wedding/WeddingPage.tsx` — sektioner: Hero, Welcome, Info (`#info`), Toast, RSVP (`#rsvp`)
 - `/foto` → `pages/Foto/FotoPage.tsx` — uppladdning + galleri + helskärmsbildspel (kräver Supabase)
 - `/qrcode` → `pages/QrCode/QRCodePage.tsx` — QR-kod som pekar på `/foto`
+- `/bilder` → `pages/Bilder/BilderPage.tsx` — länk + QR till det delade Google Foto-albumet
 
 ## Konventioner
 
@@ -62,7 +63,7 @@ Agera **senior frontend-utvecklare**: modern, ren och **tillgänglig** UI (seman
 
 - `prefers-reduced-motion` respekteras: Hero använder framer-motions `useReducedMotion` (stänger av hjärtan + parallax), `useScrollToMap` hoppar direkt, och `app.scss` nollar animationer/transitions.
 - Globala `:focus-visible`-ringar i `app.scss`.
-- `/foto` och `/qrcode` är lazy-laddade i `App.tsx` (Supabase/QR utanför huvudbunten). Vendor delas via `manualChunks` i `vite.config.ts`.
+- `/foto`, `/qrcode` och `/bilder` är lazy-laddade i `App.tsx` (Supabase/QR utanför huvudbunten). Vendor delas via `manualChunks` i `vite.config.ts`.
 - Hero förladdar bara aktuell enhets bildlista (se `activeList`-effekten).
 - Delningsbild: `public/og-image.jpg` + OG/Twitter-taggar i `index.html`.
 
